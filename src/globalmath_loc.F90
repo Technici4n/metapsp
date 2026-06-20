@@ -95,6 +95,19 @@ CONTAINS
   END FUNCTION ddexp
 
   !**********************************************
+  ! 5th order "smootherstep" function: 0 for x <= 0, 1 for x >= 1, smooth in between
+  pure function smoothstep(x)
+    real(8), intent(in) :: x
+    real(8) :: smoothstep
+    if (x <= 0.0) then
+      smoothstep = 0.0
+    else if (x >= 1.0) then
+      smoothstep = 1.0
+    else
+      smoothstep = 6.0*x**5 - 15.0*x**4 + 10.0*x**3
+    end if
+  end function smoothstep
+
 
 END MODULE GlobalMath_loc
 
